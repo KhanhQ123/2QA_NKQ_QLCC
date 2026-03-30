@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{_layout}">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" th:href="@{/css/tbao/view.css}">
+</head>
+<body>
+<div layout:fragment="content" class="container body-content" style="padding-top: 40px; padding-bottom: 60px;">
+
+  <div class="tb-hero">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h1 class="animate__animated animate__fadeInLeft">
+          <i class="bi bi-megaphone-fill me-2 text-warning"></i>Thông báo cư dân
+        </h1>
+        <p class="fs-5 opacity-75">Cập nhật những tin tức, nội quy và thông báo khẩn cấp mới nhất từ Ban quản lý tòa nhà.</p>
+      </div>
+      <div class="col-md-4 d-none d-md-block text-end">
+        <i class="bi bi-bell-fill" style="font-size: 8rem; opacity: 0.1; position: absolute; right: 30px; top: 10px;"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4" th:if="${thongbaos != null and !thongbaos.isEmpty()}">
+    <div class="col-lg-4 col-md-6" th:each="tb : ${thongbaos}">
+      <div class="tb-card">
+        <div th:if="${tb.loaiThongBao == 'THONG_BAO_CHUNG'}" class="card-stripe stripe-info"></div>
+        <div th:if="${tb.loaiThongBao == 'LICH_CAT_DIEN_NUOC'}" class="card-stripe stripe-warning"></div>
+        <div th:if="${tb.loaiThongBao == 'NOI_QUY'}" class="card-stripe stripe-secondary"></div>
+        <div th:if="${tb.loaiThongBao == 'TIN_KHAN_CAP'}" class="card-stripe stripe-danger"></div>
+
+        <div class="card-inner">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span th:if="${tb.loaiThongBao == 'THONG_BAO_CHUNG'}" class="badge-modern bg-primary bg-opacity-10 text-primary">
+              <i class="bi bi-info-circle-fill me-1"></i> Thông báo
+            </span>
+            <span th:if="${tb.loaiThongBao == 'LICH_CAT_DIEN_NUOC'}" class="badge-modern bg-warning bg-opacity-10 text-warning">
+              <i class="bi bi-lightning-charge-fill me-1"></i> Điện nước
+            </span>
+            <span th:if="${tb.loaiThongBao == 'NOI_QUY'}" class="badge-modern bg-secondary bg-opacity-10 text-secondary">
+              <i class="bi bi-shield-lock-fill me-1"></i> Nội quy
+            </span>
+            <span th:if="${tb.loaiThongBao == 'TIN_KHAN_CAP'}" class="badge-modern bg-danger bg-opacity-10 text-danger">
+              <i class="bi bi-exclamation-octagon-fill me-1"></i> Khẩn cấp
+            </span>
+
+            <span th:if="${tb.ghim}" class="badge-ghim-modern shadow-sm">
+                <i class="bi bi-pin-angle-fill"></i> Ghim
+            </span>
+          </div>
+
+          <h5 th:text="${tb.tieuDe}"></h5>
+
+          <p class="card-desc">
+            [[${#strings.length(tb.noiDung) > 110 ? #strings.substring(tb.noiDung, 0, 110) + '...' : tb.noiDung}]]
+          </p>
+
+          <div class="card-meta">
+            <span>
+                <i class="bi bi-clock-history me-1"></i>
+                <span th:text="${#temporals.format(tb.ngayTao, 'dd/MM/yyyy HH:mm')}"></span>
+            </span>
+            <a th:href="@{/thongbao/xem}" class="btn-detail-modern text-decoration-none">
+              Chi tiết <i class="bi bi-arrow-right-short fs-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${thongbaos == null or thongbaos.isEmpty()}" class="text-center py-5 shadow-sm bg-white rounded-4 mt-4">
+    <div class="py-5">
+      <i class="bi bi-inbox text-muted" style="font-size: 5rem; opacity: 0.3;"></i>
+      <h4 class="mt-4 fw-bold" style="color:#1e293b;">Hộp tin nhắn đang trống</h4>
+      <p class="text-muted fs-5">Ban quản lý hiện chưa đăng thông báo nào mới.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
